@@ -402,7 +402,10 @@ if (INSTAGRAM) link("Instagram @" + INSTAGRAM, "https://www.instagram.com/" + IN
 if (!EMAIL && !INSTAGRAM) { contact.hidden = true; document.querySelector('nav a[href="#contact"]').hidden = true; }
 const up = document.createElement("p"), top_ = document.createElement("a");
 top_.href = "#home"; top_.textContent = "↑"; up.append(top_); contact.append(up);
+// 링크로 들어오거나 새로고침하면 항상 맨 위 첫 화면에서 시작
+try { history.scrollRestoration = "manual"; history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
 route();
+window.scrollTo({top:0, behavior:"instant"});
 </script>
 </body>
 </html>
